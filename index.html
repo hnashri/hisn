@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- the page can only talk to itself and to Have I Been Pwned -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://api.pwnedpasswords.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>حصن</title>
+  <meta name="description" content="حصن يفحص كلمة مرورك كما يفكر المخترق العربي: الأسماء والعربيزي والسنوات الهجرية.">
+  <link rel="icon" href="web/logo.svg">
+  <link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="./">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="6" d="M16 12H32V24H42V12H58V24H68V12H84V56C84 74 70 86 50 93 30 86 16 74 16 56Z"/><path fill="currentColor" d="M50 40a9 9 0 0 1 4.500 16.500V70H45.500V56.500A9 9 0 0 1 50 40Z"/></svg>
+          حصن
+        </a>
+        <a href="https://github.com/hnashri/hisn">الكود على GitHub</a>
+      </nav>
+      <h1>هل كلمة مرورك <span>آمنة فعلًا؟</span></h1>
+      <p>حصن يفحصها كما يفكر المخترق العربي.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="form">
+      <label class="hidden" for="password">كلمة المرور</label>
+      <input id="password" type="password" dir="ltr" placeholder="اكتب كلمة المرور" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button type="button" id="show" aria-pressed="false">إظهار</button>
+      <button type="submit" id="check" disabled>لحظة…</button>
+    </form>
+    <p id="status" class="note" role="status">يجهّز حصن قوائم الأسماء في متصفحك. قد يستغرق ذلك ثواني في المرة الأولى.</p>
+
+    <section id="result" tabindex="-1" aria-label="نتيجة الفحص" hidden>
+      <div class="score">
+        <div><strong id="level"></strong><span>الدرجة <b id="score"></b> من 100</span></div>
+        <div class="bar"><i id="bar"></i></div>
+      </div>
+      <div class="columns">
+        <div>
+          <h2>ما وجده حصن</h2>
+          <ul id="problems"></ul>
+          <div id="infoBox"><h2>معلومات تهمك</h2><ul id="infos"></ul></div>
+        </div>
+        <div>
+          <h2>الوقت المتوقع للكسر</h2>
+          <dl>
+            <div><dt>عبر الموقع نفسه (الموقع يحدّ من المحاولات)</dt><dd id="online"></dd></div>
+            <div><dt>قاعدة بيانات مسروقة بتشفير ضعيف (أسوأ حالة)</dt><dd id="fast"></dd></div>
+            <div><dt>قاعدة بيانات مسروقة بتشفير قوي مثل bcrypt</dt><dd id="slow"></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy">
+      <h2>كلمة مرورك تبقى في جهازك</h2>
+      <p>يجري الفحص كله داخل متصفحك، ولا يحفظ حصن كلمة المرور ولا يرسلها. لفحص التسريبات يُرسل أول 5 خانات فقط من بصمتها (SHA-1) إلى خدمة Have I Been Pwned، ثم تُقارن البقية في جهازك.</p>
+      <p>ومع ذلك، الأفضل أن تجرّب كلمة مشابهة لكلمتك وليست كلمتك الحقيقية.</p>
+    </section>
+
+    <details>
+      <summary>اعرف أكثر عن معايير كلمات المرور</summary>
+      <!-- same text as app.py -->
+      <ul>
+        <li><b>المعيار العالمي (NIST SP 800-63B-4، 2025):</b> 15 حرفًا على الأقل إذا كانت كلمة المرور وحدها تحمي الحساب، و8 أحرف فقط مع التحقق الثنائي. يمنع فرض خلط أنواع الأحرف، ويقبل المسافات وجميع الرموز، ولا يشترط تغيير كلمة المرور دوريًا إلا عند تسريبها.</li>
+        <li><b>الهيئة الوطنية للأمن السيبراني (الضابط 2-2-3-1):</b> تُلزم كل جهة بسياسة تشمل الطول والتعقيد ومدة الصلاحية والقفل، دون تحديد أرقام موحدة.</li>
+        <li><b>الوقت المتوقع للكسر:</b> تقدير تقريبي يفترض أن المخترق يجرب قوائم الأسماء والسنوات أولًا. يختلف حسب نوع الهجوم: عبر الموقع (100 محاولة في الساعة)، أو قاعدة بيانات مسروقة بتشفير ضعيف (10 مليارات محاولة في الثانية)، أو بتشفير قوي مثل bcrypt (10 آلاف محاولة في الثانية). والدرجة تُحسب من أسوأ حالة، فكلما طال الوقت ارتفعت الدرجة.</li>
+        <li><b>البنك المركزي السعودي (الضابط 3.1.5):</b> يطلب من الجهات سياسة قوية لكلمات المرور، تشمل إيقاف الوصول بعد 3 محاولات خاطئة متتالية.</li>
+      </ul>
+    </details>
+  </main>
+  <script type="module" src="web/page.js"></script>
+</body>
+</html>

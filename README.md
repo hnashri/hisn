@@ -7,7 +7,7 @@ Any Arab attacker reads it as **Ahmed, born in 1415 AH** and guesses it in less 
 
 Hisn checks passwords the way an attacker in Saudi Arabia would guess them.
 
-**Try it online:** [hisn-sa.streamlit.app](https://hisn-sa.streamlit.app) (it's a demo, so test a password similar to yours, not your real one)
+**Try it online:** [hnashri.github.io/hisn](https://hnashri.github.io/hisn/) (the check runs inside your browser, but it's still better to test a password similar to yours, not your real one)
 
 ---
 
@@ -109,7 +109,8 @@ Run it yourself: `python tests/run_benchmark.py` (or `python tests/run_benchmark
 
 - Hisn does not save or log the password.
 - The breach check uses **k-anonymity**: the password is hashed with SHA-1 and only the first 5 characters of the hash are sent to [Have I Been Pwned](https://haveibeenpwned.com/Passwords). The full password and the full hash are never sent to that site.
-- In the online demo the check runs on the Streamlit server, so the password does leave your device (it is not saved). That is why the demo asks you to try a similar password, not your real one. Running Hisn on your own computer keeps everything local.
+- On the [website](https://hnashri.github.io/hisn/) the whole check runs inside your browser, so the password never leaves your device.
+- The older demo on [Streamlit](https://hisn-sa.streamlit.app) runs on a server, so there the password does leave your device (it is not saved).
 - No leaked password lists were used to build Hisn.
 
 ## Standards
@@ -124,7 +125,17 @@ So Hisn uses NIST for the numbers and explains the Saudi requirements as notes.
 
 ## Run it
 
-The checker is plain Python. The interface is built with [Streamlit](https://streamlit.io), a ready-made Python framework for simple web apps.
+The checker is plain Python and it has two interfaces.
+
+**The website** runs `hisn.py` inside the browser with [Pyodide](https://pyodide.org) (Python built for the browser), so it needs no server for the check. To open it on your computer:
+
+```bash
+python -m http.server 8000
+```
+
+Then open http://localhost:8000
+
+**The first version** is built with [Streamlit](https://streamlit.io), a ready-made Python framework for simple web apps:
 
 ```bash
 pip install streamlit
@@ -149,7 +160,9 @@ python -m unittest discover -s tests
 
 ```
 hisn.py            the checker
-app.py             the interface (Streamlit)
+index.html         the website
+web/               the website style, code, font and Pyodide
+app.py             the first interface (Streamlit)
 data/              names, nicknames, family names, clubs, cities ...
 tests/             test cases
 ```
@@ -157,6 +170,8 @@ tests/             test cases
 ## Data sources
 
 See [data/SOURCES.md](data/SOURCES.md). The name lists come from open datasets (CC0 and CC BY 4.0). Nicknames, family names, clubs, cities and phrases were written by hand.
+
+The website includes [Pyodide](https://github.com/pyodide/pyodide) (MPL 2.0) and the [IBM Plex Sans Arabic](https://github.com/IBM/plex) font (OFL 1.1).
 
 ## Known limitations
 
