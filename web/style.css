@@ -90,6 +90,7 @@ ul { list-style: none; padding: 0; }
 dl div { border-top: 1px solid var(--line); padding: 13px 0; }
 dt { color: var(--soft); font-size: 16px; }
 dd { font-weight: 700; font-size: 20px; }
+.why { border-top: 1px solid var(--line); padding-top: 13px; color: var(--soft); font-size: 16px; }
 
 /* bottom */
 .privacy { margin-top: 48px; max-width: 70ch; }

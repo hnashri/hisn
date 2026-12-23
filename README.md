@@ -118,7 +118,7 @@ Run it yourself: `python tests/run_benchmark.py` (or `python tests/run_benchmark
 What I found when I read the official documents:
 
 - **NIST SP 800-63B-4 (2025)**: minimum 15 characters when the password is the only factor, 8 only with multi-factor authentication. Composition rules (forcing a mix of character types) must not be imposed, and no forced periodic changes.
-- **NCA Essential Cybersecurity Controls (2-2-3-1)**: every organization must have a password policy (length, complexity, expiry, lockout) but the control does not set fixed numbers.
+- **NCA Essential Cybersecurity Controls (2-2-3-1)**: asks organizations to authenticate users with a username and password. The control text sets no length or numbers. NCA's implementation guide lists complexity, expiry and lockout as topics for the organization's password standard.
 - **SAMA Cyber Security Framework (3.1.5)**: requires organizations to have a strong password policy, including revoking access after 3 consecutive wrong attempts.
 
 So Hisn uses NIST for the numbers and explains the Saudi requirements as notes.

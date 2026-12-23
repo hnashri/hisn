@@ -821,7 +821,7 @@ def analyze(password):
         if word:
             add("red", "A personal word + a year together = very easy to guess",
                 "الجمع بين (" + word + ") والسنة (" + year_text + ") يجعل كلمة المرور سهلة التخمين جدًا؛ "
-                "هذا أول نمط يجربه المخترق.")
+                "هذا من أول الأنماط التي يجربها المخترق.")
 
 
     # blue notes (standards)
@@ -846,9 +846,10 @@ def analyze(password):
             "حتى لو المعيار العالمي (NIST) لا يشترطها.")
 
     if score >= 70:
-        add("blue", "NCA: entities must set strong password policies",
-            "تُلزم الهيئة الوطنية للأمن السيبراني الجهات بوضع سياسات قوية لكلمات المرور، "
-            "وكلمة المرور هذه تتماشى مع هذا التوجه.")
+        add("blue", "NCA: ECC control 2-2-3-1 covers password authentication, no fixed numbers",
+            "تتناول الضوابط الأساسية للهيئة الوطنية للأمن السيبراني كلمات المرور في الجهات "
+            "(الضابط 2-2-3-1)، ولا يحدد نص الضابط طولًا أو أرقامًا. "
+            "نتيجة حصن تقدير تعليمي وليست شهادة توافق مع الضوابط.")
 
     color, level = level_for(score)
     return {
