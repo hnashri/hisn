@@ -14,14 +14,19 @@ import urllib.request
 from js import XMLHttpRequest
 
 def browser_urlopen(request, timeout=5):
-    xhr = XMLHttpRequest.new()
-    xhr.open("GET", request.full_url, False)
-    xhr.timeout = timeout * 1000
-    xhr.setRequestHeader("Add-Padding", "true")
-    xhr.send()
-    if xhr.status != 200:
-        raise OSError("status " + str(xhr.status))
-    return io.BytesIO(xhr.responseText.encode("utf-8"))
+    # the first request can be slow or fail while the page is still warming up, so I try 3 times
+    for attempt in range(3):
+        try:
+            xhr = XMLHttpRequest.new()
+            xhr.open("GET", request.full_url, False)
+            xhr.timeout = timeout * 1000
+            xhr.setRequestHeader("Add-Padding", "true")
+            xhr.send()
+            if xhr.status == 200:
+                return io.BytesIO(xhr.responseText.encode("utf-8"))
+        except Exception:
+            pass
+    raise OSError("the breach check did not answer")
 
 urllib.request.urlopen = browser_urlopen
 `;
